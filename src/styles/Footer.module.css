@@ -176,15 +176,16 @@
 
   .navLinks {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem 1.2rem;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.7rem 1rem;
+    justify-content: start;
     justify-items: start;
     width: 100%;
   }
 
   .navLinks li:nth-child(even) {
-    justify-self: end;
-    text-align: right;
+    justify-self: start;
+    text-align: left;
   }
 
   .socialGroup {

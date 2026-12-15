@@ -9,7 +9,8 @@ const Footer = () => {
       <div className={styles.topRow}>
         <div className={styles.brand}>
           <Link to="/" className={styles.logo}>
-            SukoonNama
+            <img src="/logo.jpeg" alt="SukoonNama logo" className={styles.logoImage} />
+            <span>SukoonNama</span>
           </Link>
         </div>
         <div className={styles.navGroup}>

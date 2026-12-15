@@ -25,6 +25,19 @@
   color: #6a1b9a;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logoImage {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(106, 27, 154, 0.18);
+  box-shadow: 0 8px 18px rgba(74, 20, 140, 0.12);
+  flex-shrink: 0;
 }
 
 .navGroup {

@@ -9,7 +9,8 @@ const Header = () => {
     <header className={styles.header}>
       <div className={styles.logo}>
         <Link to="/" className={styles.logoText}>
-          SukoonNama
+          <img src="/logo.jpeg" alt="SukoonNama logo" className={styles.logoImage} />
+          <span>SukoonNama</span>
         </Link>
       </div>
 

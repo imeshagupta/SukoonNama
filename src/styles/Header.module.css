@@ -23,6 +23,19 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-family: "Playfair Display", serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logoImage {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 14px rgba(74, 20, 140, 0.18);
+  flex-shrink: 0;
 }
 
 .nav {

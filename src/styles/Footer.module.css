@@ -164,13 +164,13 @@
 
   .navGroup {
     grid-area: links;
-    text-align: left;
-    justify-self: start;
+    text-align: center;
+    justify-self: stretch;
     width: 100%;
   }
 
   .navTitle {
-    text-align: left;
+    text-align: center;
   }
 
   .navLinks {
@@ -178,10 +178,26 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem 1.2rem;
     justify-items: start;
+    width: 100%;
+  }
+
+  .navLinks li:nth-child(even) {
+    justify-self: end;
+    text-align: right;
   }
 
   .socialGroup {
     grid-area: social;
-    align-items: flex-start;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .socialTitle {
+    text-align: center;
+  }
+
+  .socialRow {
+    width: 100%;
+    justify-content: space-between;
   }
 }

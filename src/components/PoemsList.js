@@ -176,20 +176,18 @@ const PoemsList = () => {
             </span>
           </div>
           <div className={styles.potdCard} onClick={() => openPoem(poemOfTheDay)}>
-            <div className={styles.potdTopRow}>
-              {poemOfTheDay.title && <h4>{poemOfTheDay.title}</h4>}
-              <button
-                className={styles.iconBtn}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openPoem(poemOfTheDay);
-                }}
-                aria-label="Open poem"
-                title="Open poem"
-              >
-                <FaExpandAlt />
-              </button>
-            </div>
+            <button
+              className={`${styles.iconBtn} ${styles.cardExpandBtn}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                openPoem(poemOfTheDay);
+              }}
+              aria-label="Open poem"
+              title="Open poem"
+            >
+              <FaExpandAlt />
+            </button>
+            {poemOfTheDay.title && <h4 className={styles.potdTitle}>{poemOfTheDay.title}</h4>}
             <p className={styles.potdPreview}>{poemOfTheDay.poem?.split("\n").slice(0, 4).join("\n")}...</p>
             <div className={styles.potdFooter}>
               <span>{poemOfTheDay.category}</span>

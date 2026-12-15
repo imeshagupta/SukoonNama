@@ -154,7 +154,7 @@
     justify-items: stretch;
     align-items: start;
     text-align: left;
-    gap: 1rem 1.2rem;
+    gap: 1rem 2rem;
   }
 
   .brand {
@@ -199,10 +199,10 @@
   }
 
   .socialRow {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: repeat(2, 2.4rem);
     gap: 0.8rem;
+    justify-content: end;
     width: auto;
   }
 }

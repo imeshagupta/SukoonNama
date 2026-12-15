@@ -489,3 +489,70 @@
     font-size: 1.4rem;
   }
 }
+
+/* Card actions / comment hint */
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  border: none;
+  background: rgba(106, 27, 154, 0.1);
+  color: #6a1b9a;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.iconBtn:hover {
+  background: rgba(106, 27, 154, 0.2);
+  transform: translateY(-1px);
+}
+
+.cardMeta {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.cardMeta .categoryLabel {
+  margin-top: 0;
+}
+
+.commentHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #7b4b7b;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.potdTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.potdTopRow h4 {
+  flex: 1;
+}
+
+.potdActions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}

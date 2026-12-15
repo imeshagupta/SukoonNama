@@ -3,7 +3,7 @@ import { collection, getDocs, query, orderBy, doc, updateDoc, increment } from "
 import { db } from "../firebase/firebase";
 import styles from "../styles/PoemsList.module.css";
 import PoemModal from "./PoemModal";
-import { FaHeart, FaSearch, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaHeart, FaSearch, FaChevronLeft, FaChevronRight, FaExpandAlt, FaRegComment } from "react-icons/fa";
 
 const POEMS_PER_PAGE = 6;
 
@@ -173,19 +173,35 @@ const PoemsList = () => {
             <span>🌸 Handpicked for you</span>
           </div>
           <div className={styles.potdCard} onClick={() => openPoem(poemOfTheDay)}>
-            {poemOfTheDay.title && <h4>{poemOfTheDay.title}</h4>}
+            <div className={styles.potdTopRow}>
+              {poemOfTheDay.title && <h4>{poemOfTheDay.title}</h4>}
+              <button
+                className={styles.iconBtn}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openPoem(poemOfTheDay);
+                }}
+                aria-label="Open poem"
+                title="Open poem"
+              >
+                <FaExpandAlt />
+              </button>
+            </div>
             <p className={styles.potdPreview}>{poemOfTheDay.poem?.split("\n").slice(0, 4).join("\n")}...</p>
             <div className={styles.potdFooter}>
               <span>{poemOfTheDay.category}</span>
-              <button
-                className={styles.likeBtn}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleLike(poemOfTheDay);
-                }}
-              >
-                <FaHeart /> {poemOfTheDay.likes || 0}
-              </button>
+              <div className={styles.potdActions}>
+                <span className={styles.commentHint}><FaRegComment /> Comments</span>
+                <button
+                  className={styles.likeBtn}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleLike(poemOfTheDay);
+                  }}
+                >
+                  <FaHeart /> {poemOfTheDay.likes || 0}
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -263,21 +279,35 @@ const PoemsList = () => {
               >
                 <div className={styles.cardHeader}>
                   {poem.title && <h3>{poem.title}</h3>}
-                  <button
-                    className={styles.likeBtn}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleLike(poem);
-                    }}
-                    aria-label="Like poem"
-                  >
-                    <FaHeart /> {poem.likes || 0}
-                  </button>
+                  <div className={styles.cardActions}>
+                    <button
+                      className={styles.likeBtn}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleLike(poem);
+                      }}
+                      aria-label="Like poem"
+                    >
+                      <FaHeart /> {poem.likes || 0}
+                    </button>
+                    <button
+                      className={styles.iconBtn}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openPoem(poem);
+                      }}
+                      aria-label="Open poem"
+                      title="Open poem"
+                    >
+                      <FaExpandAlt />
+                    </button>
+                  </div>
                 </div>
                 <p className={styles.preview}>{poem.poem}</p>
-                {poem.category && (
-                  <p className={styles.categoryLabel}>{poem.category}</p>
-                )}
+                <div className={styles.cardMeta}>
+                  {poem.category && <p className={styles.categoryLabel}>{poem.category}</p>}
+                  <span className={styles.commentHint}><FaRegComment /> Read & comment</span>
+                </div>
               </article>
             );
           })}

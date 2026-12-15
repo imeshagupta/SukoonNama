@@ -88,8 +88,13 @@ const PoemModal = ({ poem, onClose, onLike, allPoems, onSelect }) => {
       setComments((prev) => [{ id: ref.id, ...payload }, ...prev]);
       setText("");
     } catch (err) {
-      console.error(err);
-      setCommentError("Could not post comment. Please try again.");
+      console.error("Comment post failed:", err);
+      const code = err?.code || "";
+      if (code === "permission-denied") {
+        setCommentError("Could not post comment: permission denied. Firestore rules for comments may not be deployed yet.");
+      } else {
+        setCommentError(`Could not post comment${code ? ` (${code})` : ""}. Please try again.`);
+      }
     } finally {
       setSubmitting(false);
     }

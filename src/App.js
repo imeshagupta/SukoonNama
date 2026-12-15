@@ -18,7 +18,7 @@ const AppContent = () => {
   return (
     <>
       <Helmet>
-        <title>SukoonNama 🌸 | Shayarī & Jazbaat</title>
+        <title>SukoonNama | Shayarī & Jazbaat</title>
         <meta
           name="description"
           content="SukoonNama - दिल की बात, लफ़्ज़ों के साथ। Shayarī aur jazbaat ki duniya by Esha Gupta."

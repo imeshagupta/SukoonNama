@@ -170,7 +170,10 @@ const PoemsList = () => {
         <section className={styles.potd}>
           <div className={styles.potdHeader}>
             <h3>Sukoon of the Day</h3>
-            <span>🌸 Handpicked for you</span>
+            <span className={styles.potdNote}>
+              <img src="/logo.jpeg" alt="" aria-hidden="true" className={styles.potdMark} />
+              Handpicked for you
+            </span>
           </div>
           <div className={styles.potdCard} onClick={() => openPoem(poemOfTheDay)}>
             <div className={styles.potdTopRow}>

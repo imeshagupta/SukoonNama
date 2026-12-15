@@ -280,3 +280,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.signatureMark {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+}
+
+.achievementIcon {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.achievementLogo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(142, 36, 170, 0.12);
+}

@@ -7,7 +7,7 @@ const Home = () => {
   return (
     <div>
       <Helmet>
-        <title>SukoonNama 🌸 | Shayarī & Jazbaat</title>
+        <title>SukoonNama | Shayarī & Jazbaat</title>
         <meta name="description" content="SukoonNama - दिल की बात, लफ़्ज़ों के साथ। Read beautiful shayari and poems by Esha Gupta." />
       </Helmet>
       <Hero />

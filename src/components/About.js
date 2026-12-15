@@ -87,7 +87,10 @@ export default function About() {
               उन्हें ऐसे साझा करूँ कि पढ़ने वाले को भी वही सुकून मिले, जो लिखते वक़्त
               मुझे मिला था।
             </p>
-            <p className={styles.signature}>~SukoonNama 🌸</p>
+            <p className={styles.signature}>
+              ~SukoonNama{" "}
+              <img src="/logo.jpeg" alt="" aria-hidden="true" className={styles.signatureMark} />
+            </p>
           </div>
 
           <div className={styles.rightPanel}>
@@ -116,7 +119,9 @@ export default function About() {
           <h3 className={styles.subheading}>✨ Writer's Achievements</h3>
           <div className={styles.achievementsCards}>
             <div className={styles.achievementItem}>
-              <span className={styles.achievementIcon}>🌸</span>
+              <span className={styles.achievementIcon}>
+                <img src="/logo.jpeg" alt="" aria-hidden="true" className={styles.achievementLogo} />
+              </span>
               <p>
                 Worked as a <strong>co-author in 50+ anthologies</strong>,
                 contributing heartfelt poems and shayaris.

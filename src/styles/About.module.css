@@ -65,6 +65,7 @@
   font-style: italic;
   color: #9d65c9;
   margin: 0;
+  white-space: nowrap;
 }
 
 .rightPanel {

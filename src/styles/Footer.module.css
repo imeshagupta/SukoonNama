@@ -147,14 +147,14 @@
 
 @media (max-width: 600px) {
   .topRow {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "brand"
-      "links"
-      "social";
+      "brand brand"
+      "links social";
     justify-items: stretch;
+    align-items: start;
     text-align: left;
-    gap: 1.2rem;
+    gap: 1rem 1.2rem;
   }
 
   .brand {
@@ -164,13 +164,14 @@
 
   .navGroup {
     grid-area: links;
-    text-align: center;
+    text-align: left;
     justify-self: stretch;
     width: 100%;
   }
 
   .navTitle {
-    text-align: center;
+    text-align: left;
+    margin-bottom: 0.9rem;
   }
 
   .navLinks {
@@ -188,16 +189,20 @@
 
   .socialGroup {
     grid-area: social;
-    align-items: stretch;
-    width: 100%;
+    align-items: flex-end;
+    width: auto;
   }
 
   .socialTitle {
-    text-align: center;
+    text-align: right;
+    margin-bottom: 0.9rem;
   }
 
   .socialRow {
-    width: 100%;
-    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.8rem;
+    width: auto;
   }
 }

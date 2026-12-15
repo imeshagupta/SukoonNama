@@ -131,3 +131,44 @@
     align-items: center;
   }
 }
+
+@media (max-width: 600px) {
+  .topRow {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "links"
+      "social";
+    justify-items: stretch;
+    text-align: left;
+    gap: 1.2rem;
+  }
+
+  .brand {
+    grid-area: brand;
+    justify-content: center;
+  }
+
+  .navGroup {
+    grid-area: links;
+    text-align: left;
+    justify-self: start;
+    width: 100%;
+  }
+
+  .navTitle {
+    text-align: left;
+  }
+
+  .navLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1.2rem;
+    justify-items: start;
+  }
+
+  .socialGroup {
+    grid-area: social;
+    align-items: flex-start;
+  }
+}

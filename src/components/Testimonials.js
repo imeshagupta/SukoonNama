@@ -58,7 +58,7 @@ const Testimonials = () => {
       <div className={styles.container}>
         <h2 className={styles.heading}>पाठकों की राय</h2>
         <div className={styles.headerRow}>
-          <p className={styles.intro}>Dil se nikle shukriya... If SukoonNama touched your heart, do share your words.</p>
+          <p className={styles.intro}>If SukoonNama touched your heart, do share your words.</p>
           <button className={styles.addBtn} onClick={() => setShowForm(true)}>
             Write a Testimonial
           </button>

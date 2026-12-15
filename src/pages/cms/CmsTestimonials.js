@@ -11,25 +11,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../../firebase/firebase";
 import styles from "../../styles/cms/CmsCommon.module.css";
-import { FaTrashAlt, FaCheck, FaTimes, FaPlus, FaCloudUploadAlt } from "react-icons/fa";
-
-const defaultTestimonials = [
-  {
-    name: "Aarav Mehta",
-    message:
-      "SukoonNama ने मेरी ज़िन्दगी के उन पहलुओं को शब्द दिए, जिन्हें मैं कभी बयां नहीं कर पाया था।",
-  },
-  {
-    name: "Sonam Wadhwa",
-    message:
-      "हर शेर, हर ग़ज़ल दिल के बहुत करीब लगती है। जैसे किसी ने मेरी ही भावनाओं को लिख दिया हो।",
-  },
-  {
-    name: "Ravi Kapoor",
-    message:
-      "ये सिर्फ एक वेबसाइट नहीं, ये एहसासों का समंदर है। हर बार कुछ नया महसूस होता है।",
-  },
-];
+import { FaTrashAlt, FaCheck, FaTimes, FaPlus } from "react-icons/fa";
 
 const CmsTestimonials = () => {
   const [items, setItems] = useState([]);
@@ -40,7 +22,6 @@ const CmsTestimonials = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState("");
-  const [importing, setImporting] = useState(false);
 
   const fetchAll = async () => {
     setFetching(true);
@@ -120,26 +101,6 @@ const CmsTestimonials = () => {
     }
   };
 
-  const importDefaults = async () => {
-    setImporting(true);
-    try {
-      for (const t of defaultTestimonials) {
-        await addDoc(collection(db, "testimonials"), {
-          name: t.name,
-          message: t.message,
-          approved: true,
-          createdAt: new Date(),
-        });
-      }
-      fetchAll();
-      setActionMsg("Imported to Firestore");
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setImporting(false);
-    }
-  };
-
   return (
     <div className={styles.page}>
       <div className={styles.pageHeader}>
@@ -148,9 +109,6 @@ const CmsTestimonials = () => {
           <p className={styles.pageSub}>Approve, delete or add testimonials</p>
         </div>
         <div style={{ display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
-          <button className={styles.ghostBtn} onClick={importDefaults} disabled={importing}>
-            <FaCloudUploadAlt /> {importing ? "Importing..." : "Import Existing"}
-          </button>
           <button className={styles.primaryBtn} onClick={() => setShowModal(true)}>
             <FaPlus /> Add Testimonial
           </button>

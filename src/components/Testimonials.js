@@ -6,26 +6,8 @@ import TestimonialsForm from "./TestimonialsForm";
 import { Helmet } from "react-helmet-async";
 import { FaTimes } from "react-icons/fa";
 
-const staticTestimonials = [
-  {
-    name: "Aarav Mehta",
-    message:
-      "SukoonNama ने मेरी ज़िन्दगी के उन पहलुओं को शब्द दिए, जिन्हें मैं कभी बयां नहीं कर पाया था।",
-  },
-  {
-    name: "Sonam Wadhwa",
-    message:
-      "हर शेर, हर ग़ज़ल दिल के बहुत करीब लगती है। जैसे किसी ने मेरी ही भावनाओं को लिख दिया हो।",
-  },
-  {
-    name: "Ravi Kapoor",
-    message:
-      "ये सिर्फ एक वेबसाइट नहीं, ये एहसासों का समंदर है। हर बार कुछ नया महसूस होता है।",
-  },
-];
-
 const Testimonials = () => {
-  const [testimonials, setTestimonials] = useState(staticTestimonials);
+  const [testimonials, setTestimonials] = useState([]);
   const [showForm, setShowForm] = useState(false);
 
   const fetchTestimonials = async () => {
@@ -36,20 +18,18 @@ const Testimonials = () => {
         orderBy("createdAt", "desc")
       );
       const snapshot = await getDocs(q);
-      if (!snapshot.empty) {
-        const fetched = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-        setTestimonials([...fetched, ...staticTestimonials]);
-      }
+      const fetched = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      setTestimonials(fetched);
     } catch (err) {
       try {
         const q2 = query(collection(db, "testimonials"), orderBy("createdAt", "desc"));
         const snapshot2 = await getDocs(q2);
-        if (!snapshot2.empty) {
-          const fetched = snapshot2.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-          setTestimonials([...fetched, ...staticTestimonials]);
-        }
+        const fetched = snapshot2.docs
+          .map((doc) => ({ id: doc.id, ...doc.data() }))
+          .filter((t) => t.approved === true);
+        setTestimonials(fetched);
       } catch (e) {
-        // keep static
+        setTestimonials([]);
       }
     }
   };

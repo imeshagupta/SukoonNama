@@ -162,15 +162,13 @@ export default function About() {
         </div>
 
         <div className={styles.submitInvite}>
-          <h3 className={styles.subheading}>📩 Want to Get Featured?</h3>
+          <h3 className={styles.subheading}>📩 Get in Touch</h3>
           <p className={styles.text}>
-            If you’re a poetry lover and would like to showcase your work on
-            SukoonNama, feel free to send your poem through the{" "}
+            If you want to reach out or contact me, feel free to visit the{" "}
             <a href="/contact" className={styles.link}>
               Contact Us
             </a>{" "}
-            page or <strong>Social Media accounts</strong>. We would love to
-            feature your jazbaat!
+            page.
           </p>
         </div>
       </div>

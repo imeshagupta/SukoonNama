@@ -8,11 +8,6 @@ const faqsData = [
       "SukoonNama is a digital platform where poetry, thoughts, and heartfelt words are woven into expressions of emotion.",
   },
   {
-    question: "Can I share my poetry here?",
-    answer:
-      "Absolutely! We warmly welcome new writers. You can submit your creations through our 'Submit' page. We will showcase your work on our platform.",
-  },
-  {
     question: "Is SukoonNama only in Hindi, Hinglish or English?",
     answer:
       "Primarily, SukoonNama focuses on Hindi, but we respect emotional expressions written in any language.",

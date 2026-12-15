@@ -228,3 +228,125 @@
     right: 0.6rem;
   }
 }
+
+/* Comments */
+.comments {
+  margin-top: 0.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(106, 27, 154, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.commentsTitle {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  color: #4a148c;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+}
+
+.commentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.commentInput,
+.commentTextarea {
+  width: 100%;
+  border: 1.5px solid rgba(142, 36, 170, 0.2);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  background: rgba(255, 255, 255, 0.8);
+  color: #332033;
+  box-sizing: border-box;
+}
+
+.commentTextarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.commentInput:focus,
+.commentTextarea:focus {
+  outline: none;
+  border-color: #ab47bc;
+  box-shadow: 0 0 0 3px rgba(171, 71, 188, 0.12);
+}
+
+.commentSubmit {
+  align-self: flex-start;
+  border: none;
+  background: linear-gradient(135deg, #8e24aa, #ab47bc);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.commentSubmit:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.commentError {
+  margin: 0;
+  color: #c62828;
+  font-size: 0.92rem;
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.commentItem {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(106, 27, 154, 0.1);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.commentMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.commentAuthor {
+  font-weight: 700;
+  color: #6a1b9a;
+  font-size: 0.95rem;
+}
+
+.commentDate {
+  color: #7a5a7a;
+  font-size: 0.82rem;
+}
+
+.commentText {
+  margin: 0;
+  color: #3d2a3d;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.commentMuted {
+  margin: 0;
+  color: #6d5a6d;
+  font-style: italic;
+}

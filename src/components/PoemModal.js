@@ -1,8 +1,29 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import {
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+} from "firebase/firestore";
+import { db } from "../firebase/firebase";
 import styles from "../styles/PoemModal.module.css";
-import { FaTimes, FaShareAlt, FaCopy, FaHeart, FaArrowRight } from "react-icons/fa";
+import {
+  FaTimes,
+  FaShareAlt,
+  FaCopy,
+  FaHeart,
+  FaArrowRight,
+  FaComment,
+} from "react-icons/fa";
 
 const PoemModal = ({ poem, onClose, onLike, allPoems, onSelect }) => {
+  const [comments, setComments] = useState([]);
+  const [commentsLoading, setCommentsLoading] = useState(true);
+  const [name, setName] = useState("");
+  const [text, setText] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [commentError, setCommentError] = useState("");
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") onClose();
@@ -14,6 +35,72 @@ const PoemModal = ({ poem, onClose, onLike, allPoems, onSelect }) => {
       document.body.style.overflow = "auto";
     };
   }, [onClose]);
+
+  useEffect(() => {
+    const fetchComments = async () => {
+      setCommentsLoading(true);
+      setCommentError("");
+      setText("");
+      try {
+        const q = query(
+          collection(db, "poems", poem.id, "comments"),
+          orderBy("createdAt", "desc")
+        );
+        const snap = await getDocs(q);
+        setComments(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      } catch (err) {
+        try {
+          const snap = await getDocs(collection(db, "poems", poem.id, "comments"));
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => {
+            const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt || 0).getTime();
+            const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt || 0).getTime();
+            return tb - ta;
+          });
+          setComments(list);
+        } catch (e) {
+          setComments([]);
+        }
+      } finally {
+        setCommentsLoading(false);
+      }
+    };
+
+    if (poem?.id) fetchComments();
+  }, [poem?.id]);
+
+  const handleAddComment = async (e) => {
+    e.preventDefault();
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setCommentError("Please write a comment.");
+      return;
+    }
+    setSubmitting(true);
+    setCommentError("");
+    try {
+      const payload = {
+        name: name.trim() || "Anonymous",
+        text: trimmed,
+        createdAt: new Date(),
+      };
+      const ref = await addDoc(collection(db, "poems", poem.id, "comments"), payload);
+      setComments((prev) => [{ id: ref.id, ...payload }, ...prev]);
+      setText("");
+    } catch (err) {
+      console.error(err);
+      setCommentError("Could not post comment. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const formatCommentDate = (createdAt) => {
+    if (!createdAt) return "";
+    const d = createdAt.toDate ? createdAt.toDate() : new Date(createdAt);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  };
 
   const shareTitle = poem.title || "SukoonNama";
 
@@ -84,6 +171,56 @@ const PoemModal = ({ poem, onClose, onLike, allPoems, onSelect }) => {
             <button onClick={handleShare}>
               <FaShareAlt /> Share
             </button>
+          </div>
+
+          <div className={styles.comments}>
+            <h3 className={styles.commentsTitle}>
+              <FaComment /> Comments ({comments.length})
+            </h3>
+
+            <form className={styles.commentForm} onSubmit={handleAddComment}>
+              <input
+                type="text"
+                className={styles.commentInput}
+                placeholder="Your name (optional)"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={40}
+              />
+              <textarea
+                className={styles.commentTextarea}
+                placeholder="Write a comment..."
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                rows={3}
+                maxLength={500}
+                required
+              />
+              {commentError && <p className={styles.commentError}>{commentError}</p>}
+              <button type="submit" className={styles.commentSubmit} disabled={submitting}>
+                {submitting ? "Posting..." : "Post Comment"}
+              </button>
+            </form>
+
+            <div className={styles.commentList}>
+              {commentsLoading ? (
+                <p className={styles.commentMuted}>Loading comments...</p>
+              ) : comments.length === 0 ? (
+                <p className={styles.commentMuted}>No comments yet. Be the first to share your thoughts.</p>
+              ) : (
+                comments.map((c) => (
+                  <div key={c.id} className={styles.commentItem}>
+                    <div className={styles.commentMeta}>
+                      <span className={styles.commentAuthor}>{c.name || "Anonymous"}</span>
+                      {formatCommentDate(c.createdAt) && (
+                        <span className={styles.commentDate}>{formatCommentDate(c.createdAt)}</span>
+                      )}
+                    </div>
+                    <p className={styles.commentText}>{c.text}</p>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
         {related.length > 0 && (

@@ -556,3 +556,14 @@
   gap: 0.8rem;
   flex-wrap: wrap;
 }
+
+.cardExpandBtn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+}
+
+.poemCard .cardHeader {
+  padding-right: 2.8rem;
+}

@@ -277,31 +277,29 @@ const PoemsList = () => {
                 }}
                 aria-label={`Open poem ${poem.title}`}
               >
+                <button
+                  className={`${styles.iconBtn} ${styles.cardExpandBtn}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openPoem(poem);
+                  }}
+                  aria-label="Open poem"
+                  title="Open poem"
+                >
+                  <FaExpandAlt />
+                </button>
                 <div className={styles.cardHeader}>
                   {poem.title && <h3>{poem.title}</h3>}
-                  <div className={styles.cardActions}>
-                    <button
-                      className={styles.likeBtn}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleLike(poem);
-                      }}
-                      aria-label="Like poem"
-                    >
-                      <FaHeart /> {poem.likes || 0}
-                    </button>
-                    <button
-                      className={styles.iconBtn}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openPoem(poem);
-                      }}
-                      aria-label="Open poem"
-                      title="Open poem"
-                    >
-                      <FaExpandAlt />
-                    </button>
-                  </div>
+                  <button
+                    className={styles.likeBtn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleLike(poem);
+                    }}
+                    aria-label="Like poem"
+                  >
+                    <FaHeart /> {poem.likes || 0}
+                  </button>
                 </div>
                 <p className={styles.preview}>{poem.poem}</p>
                 <div className={styles.cardMeta}>
